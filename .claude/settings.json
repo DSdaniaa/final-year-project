@@ -1,0 +1,12 @@
+{
+  "pluginConfigs": {
+    "github@anthropic-tools": {
+      "mcpServers": {
+        "github": {
+          "token": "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",
+          "owner": "DSdaniaa"
+        }
+      }
+    }
+  }
+}
