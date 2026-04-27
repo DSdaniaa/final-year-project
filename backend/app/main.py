@@ -7,6 +7,9 @@ from app.routers import (
     survey,
     scanner,
     ingredients,
+    remedies,
+    nutrition,
+    chatbot,
 )
 
 app = FastAPI(
@@ -39,6 +42,9 @@ app.include_router(health.router, prefix=settings.API_V1_PREFIX, tags=["health"]
 app.include_router(survey.router, prefix=settings.API_V1_PREFIX, tags=["survey"])
 app.include_router(scanner.router, prefix=settings.API_V1_PREFIX, tags=["scanner"])
 app.include_router(ingredients.router, prefix=settings.API_V1_PREFIX, tags=["ingredients"])
+app.include_router(remedies.router, prefix=settings.API_V1_PREFIX, tags=["remedies"])
+app.include_router(nutrition.router, prefix=settings.API_V1_PREFIX, tags=["nutrition"])
+app.include_router(chatbot.router, prefix=settings.API_V1_PREFIX, tags=["chatbot"])
 
 
 @app.get("/")
