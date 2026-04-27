@@ -1,0 +1,42 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import settings
+from app.routers import health
+
+app = FastAPI(
+    title=settings.APP_NAME,
+    version="0.1.0",
+    debug=settings.DEBUG,
+    docs_url=f"{settings.API_V1_PREFIX}/docs",
+    openapi_url=f"{settings.API_V1_PREFIX}/openapi.json",
+)
+
+# Allow desktop (localhost) AND any device on the same local network
+# (so the PWA can be tested on a real phone in the same Wi-Fi).
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=(
+        r"^http://"
+        r"(localhost|127\.0\.0\.1|"
+        r"192\.168\.\d{1,3}\.\d{1,3}|"
+        r"10\.\d{1,3}\.\d{1,3}\.\d{1,3}|"
+        r"172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})"
+        r":3030$"
+    ),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ─── Router registration ─────────────────────────────────────
+app.include_router(health.router, prefix=settings.API_V1_PREFIX, tags=["health"])
+
+
+@app.get("/")
+def root():
+    return {
+        "app": settings.APP_NAME,
+        "version": "0.1.0",
+        "docs": f"{settings.API_V1_PREFIX}/docs",
+    }

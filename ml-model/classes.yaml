@@ -1,0 +1,18 @@
+# YOLOv8 dataset config for SkinVision (5-class skin condition detection)
+#
+# Update `path:` to wherever your dataset lives, then run:
+#   yolo detect train data=classes.yaml model=yolov8n.pt epochs=100 imgsz=640
+#
+# Class names are placeholders — replace with your actual 5 classes.
+
+path: ./dataset
+train: images/train
+val:   images/val
+test:  images/test
+
+names:
+  0: acne
+  1: dark_spots
+  2: dry_skin
+  3: oily_skin
+  4: redness

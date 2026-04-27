@@ -1,0 +1,41 @@
+# ─── Frontend ──────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel
+frontend/public/sw.js
+frontend/public/workbox-*.js
+frontend/public/worker-*.js
+frontend/public/sw.js.map
+frontend/public/workbox-*.js.map
+frontend/public/worker-*.js.map
+
+# ─── Backend ───────────────────────────────────────
+backend/__pycache__/
+backend/.venv/
+backend/venv/
+backend/*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/uploads/
+
+# ─── ML model ──────────────────────────────────────
+ml-model/dataset/
+ml-model/weights/
+ml-model/runs/
+ml-model/__pycache__/
+
+# ─── Env files (NEVER commit) ─────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ─── OS / IDE ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log

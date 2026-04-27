@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   SkinVision Design System
+   Sage / Cream / Blush palette mapped to shadcn semantic tokens
+   ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 40 38% 94%;          /* cream-200  */
+    --foreground: 0 0% 13%;            /* ink-700    */
+
+    /* Cards */
+    --card: 42 50% 97%;                /* cream-50   */
+    --card-foreground: 0 0% 13%;
+
+    /* Primary (sage) */
+    --primary: 95 13% 45%;             /* sage-500   */
+    --primary-foreground: 42 50% 97%;
+
+    /* Secondary (blush) */
+    --secondary: 22 70% 86%;           /* blush-300  */
+    --secondary-foreground: 0 0% 13%;
+
+    /* Muted */
+    --muted: 40 30% 88%;               /* cream-300  */
+    --muted-foreground: 0 0% 36%;
+
+    /* Accent (deep sage) */
+    --accent: 100 14% 30%;             /* sage-700   */
+    --accent-foreground: 42 50% 97%;
+
+    /* Destructive */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 42 50% 97%;
+
+    /* Borders / inputs */
+    --border: 40 25% 84%;
+    --input: 40 25% 84%;
+    --ring: 95 13% 45%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 95 14% 12%;          /* deep sage  */
+    --foreground: 42 50% 95%;
+
+    --card: 100 14% 18%;
+    --card-foreground: 42 50% 95%;
+
+    --primary: 84 22% 55%;             /* lighter sage on dark */
+    --primary-foreground: 95 14% 12%;
+
+    --secondary: 22 50% 70%;
+    --secondary-foreground: 95 14% 12%;
+
+    --muted: 100 12% 22%;
+    --muted-foreground: 42 30% 75%;
+
+    --accent: 84 22% 55%;
+    --accent-foreground: 95 14% 12%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 42 50% 95%;
+
+    --border: 100 12% 25%;
+    --input: 100 12% 25%;
+    --ring: 84 22% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Mobile-first viewport handling */
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+  }
+}
+
+@layer components {
+  /* Signature pill CTA (matches inspiration screenshots) */
+  .btn-pill-dark {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-pill bg-ink-900 text-cream-50
+           px-8 py-4 font-medium tracking-wide
+           shadow-pill transition-all
+           hover:scale-[1.02] hover:shadow-lift
+           active:scale-[0.98]
+           min-h-[52px];
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-pill border border-sage-700 text-sage-700
+           px-8 py-4 font-medium tracking-wide
+           bg-transparent transition-all
+           hover:bg-sage-50
+           min-h-[52px];
+  }
+
+  /* Section headings */
+  .heading-display {
+    @apply font-display italic text-5xl md:text-7xl text-sage-800 leading-tight;
+  }
+
+  .heading-section {
+    @apply font-serif text-3xl md:text-4xl text-ink-700 leading-tight;
+  }
+
+  /* Editorial card with extra-rounded corners */
+  .card-soft {
+    @apply rounded-3xl bg-cream-100 dark:bg-sage-800 p-6 shadow-card;
+  }
+
+  .card-hero {
+    @apply rounded-4xl bg-cream-100 dark:bg-sage-800 p-8 shadow-lift;
+  }
+}
+
+/* Hide scrollbars in mobile chat / horizontal scroll lists */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
