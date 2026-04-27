@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import health
+from app.routers import health, survey
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -31,6 +31,7 @@ app.add_middleware(
 
 # ─── Router registration ─────────────────────────────────────
 app.include_router(health.router, prefix=settings.API_V1_PREFIX, tags=["health"])
+app.include_router(survey.router, prefix=settings.API_V1_PREFIX, tags=["survey"])
 
 
 @app.get("/")
