@@ -64,7 +64,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <section>
+      <section className="animate-fade-up">
         <p className="text-xs uppercase tracking-widest text-sage-700">
           Welcome back
         </p>
@@ -78,23 +78,27 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-8 grid gap-3 sm:grid-cols-2">
-        {TILES.map(({ href, title, desc, icon: Icon, bg }) => (
+        {TILES.map(({ href, title, desc, icon: Icon, bg }, i) => (
           <Link
             key={href}
             href={href}
-            className="group relative flex flex-col gap-3 rounded-3xl bg-cream-100 p-5 shadow-card transition-all hover:-translate-y-1 hover:shadow-lift"
+            className={`group relative flex flex-col gap-3 rounded-3xl bg-cream-100 p-5 shadow-card hover-lift tap-shrink animate-fade-up stagger-${i + 1}`}
           >
-            <div className={`grid h-12 w-12 place-items-center rounded-2xl ${bg}`}>
+            <div
+              className={`grid h-12 w-12 place-items-center rounded-2xl ${bg} transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110`}
+            >
               <Icon size={22} strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="font-serif text-lg text-ink-700">{title}</h3>
+              <h3 className="font-serif text-lg text-ink-700 transition-colors group-hover:text-sage-800">
+                {title}
+              </h3>
               <p className="mt-1 text-sm text-ink-500">{desc}</p>
             </div>
             <ArrowUpRight
               size={18}
               strokeWidth={1.5}
-              className="absolute right-5 top-5 text-ink-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="absolute right-5 top-5 text-ink-500 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-sage-700"
             />
           </Link>
         ))}

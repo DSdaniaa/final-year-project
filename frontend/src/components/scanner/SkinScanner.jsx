@@ -444,55 +444,18 @@ function HealthySkinCard({ general }) {
 }
 
 // ═══════════════════════════════════════════════════════════
-//  Image with bounding boxes overlaid
+//  Image preview — clean, no overlays
 // ═══════════════════════════════════════════════════════════
-function ImageWithBoxes({ previewUrl, detections }) {
+function ImageWithBoxes({ previewUrl }) {
   return (
-    <div className="space-y-3">
-      <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl bg-ink-900 shadow-card">
-        <Image
-          src={previewUrl}
-          alt="Analyzed skin scan"
-          fill
-          unoptimized
-          className="object-contain"
-        />
-
-        {/* Bounding box overlays — class-colored, no confidence text */}
-        {detections.map((d, i) => {
-          const [x1, y1, x2, y2] = d.bbox || [0, 0, 0, 0];
-          const color = CLASS_COLORS[d.class] || '#6f8265';
-          return (
-            <div
-              key={i}
-              className="absolute rounded-md"
-              style={{
-                left:   `${x1 * 100}%`,
-                top:    `${y1 * 100}%`,
-                width:  `${(x2 - x1) * 100}%`,
-                height: `${(y2 - y1) * 100}%`,
-                border: `2px solid ${color}`,
-                boxShadow: `0 0 0 1px ${color}55, inset 0 0 0 1px ${color}44`,
-              }}
-            />
-          );
-        })}
-      </div>
-
-      {/* Color legend (only show classes that appear) */}
-      {detections.length > 0 && (
-        <div className="mx-auto flex max-w-md flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-ink-500">
-          {[...new Set(detections.map((d) => d.class))].map((cls) => (
-            <span key={cls} className="inline-flex items-center gap-1.5">
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-sm"
-                style={{ backgroundColor: CLASS_COLORS[cls] || '#6f8265' }}
-              />
-              {cls}
-            </span>
-          ))}
-        </div>
-      )}
+    <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl bg-ink-900 shadow-card">
+      <Image
+        src={previewUrl}
+        alt="Analyzed skin scan"
+        fill
+        unoptimized
+        className="object-contain"
+      />
     </div>
   );
 }

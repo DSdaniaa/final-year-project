@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import {
   Home,
   ScanFace,
@@ -23,7 +24,7 @@ const ITEMS = [
 
 /**
  * Vertical side navigation for desktop (md and up).
- * Mobile uses BottomNav instead.
+ * Active item gets a smooth-sliding ink-900 pill via layoutId.
  */
 export default function SideRail() {
   const pathname = usePathname();
@@ -31,7 +32,7 @@ export default function SideRail() {
   return (
     <aside className="hidden md:block">
       <nav className="sticky top-24 space-y-1.5">
-        {ITEMS.map(({ href, label, icon: Icon }) => {
+        {ITEMS.map(({ href, label, icon: Icon }, i) => {
           const active =
             pathname === href ||
             (href !== '/dashboard' && pathname.startsWith(href + '/'));
@@ -40,14 +41,29 @@ export default function SideRail() {
               key={href}
               href={href}
               className={cn(
-                'flex items-center gap-3 rounded-2xl px-4 py-3 transition-all',
+                'group relative flex items-center gap-3 rounded-2xl px-4 py-3 transition-colors duration-300 tap-shrink animate-fade-up',
                 active
-                  ? 'bg-ink-900 text-cream-50 shadow-pill'
-                  : 'text-ink-700 hover:bg-cream-100'
+                  ? 'text-cream-50'
+                  : 'text-ink-700 hover:bg-cream-100',
+                `stagger-${(i % 6) + 1}`
               )}
             >
-              <Icon size={18} strokeWidth={1.5} />
-              <span className="font-medium">{label}</span>
+              {active && (
+                <motion.span
+                  layoutId="side-rail-active"
+                  className="absolute inset-0 rounded-2xl bg-ink-900 shadow-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+              <Icon
+                size={18}
+                strokeWidth={1.5}
+                className={cn(
+                  'relative z-10 transition-transform duration-500',
+                  'group-hover:rotate-6'
+                )}
+              />
+              <span className="relative z-10 font-medium">{label}</span>
             </Link>
           );
         })}

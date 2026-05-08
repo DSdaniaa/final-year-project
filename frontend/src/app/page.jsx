@@ -65,11 +65,14 @@ export default function LandingPage() {
           {/* Visual — layered cards mimicking the inspiration mockups */}
           <div className="relative mx-auto h-[500px] w-full max-w-md md:h-[600px]">
             {/* Background blob */}
-            <div className="absolute -right-12 top-12 h-72 w-72 rounded-full bg-blush-200/60 blur-3xl" />
-            <div className="absolute -left-8 bottom-12 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl" />
+            <div className="absolute -right-12 top-12 h-72 w-72 rounded-full bg-blush-200/60 blur-3xl animate-pulse-soft" />
+            <div
+              className="absolute -left-8 bottom-12 h-72 w-72 rounded-full bg-sage-200/60 blur-3xl animate-pulse-soft"
+              style={{ animationDelay: '1.5s' }}
+            />
 
-            {/* Card 1 — back */}
-            <div className="absolute left-0 top-8 h-[420px] w-56 -rotate-6 rounded-4xl bg-blush-200 shadow-lift md:h-[520px] md:w-64">
+            {/* Card 1 — back, gentle float */}
+            <div className="absolute left-0 top-8 h-[420px] w-56 -rotate-6 rounded-4xl bg-blush-200 shadow-lift md:h-[520px] md:w-64 animate-float-y-soft">
               <div className="flex h-full flex-col items-center justify-end p-6 text-center">
                 <p className="font-display text-3xl italic text-ink-900">Your Skin</p>
                 <p className="font-display text-3xl italic text-ink-900">Breathes</p>
@@ -77,8 +80,11 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Card 2 — middle/front */}
-            <div className="absolute right-0 top-0 h-[460px] w-60 rotate-3 rounded-4xl bg-sage-700 shadow-lift md:h-[560px] md:w-72">
+            {/* Card 2 — middle/front, slightly stronger float, offset timing */}
+            <div
+              className="absolute right-0 top-0 h-[460px] w-60 rotate-3 rounded-4xl bg-sage-700 shadow-lift md:h-[560px] md:w-72 animate-float-y"
+              style={{ animationDelay: '0.8s' }}
+            >
               <div className="flex h-full flex-col p-6">
                 <p className="font-serif text-sm uppercase tracking-widest text-cream-200/80">
                   Today
@@ -87,7 +93,7 @@ export default function LandingPage() {
                   Scan & Glow
                 </p>
                 <div className="mt-6 flex-1 rounded-3xl bg-cream-100/10 backdrop-blur-md" />
-                <button className="mt-6 inline-flex items-center justify-center gap-2 rounded-pill bg-cream-50 px-6 py-3 text-sm font-medium text-ink-900">
+                <button className="mt-6 inline-flex items-center justify-center gap-2 rounded-pill bg-cream-50 px-6 py-3 text-sm font-medium text-ink-900 tap-shrink transition-transform hover:scale-[1.02]">
                   Open Scanner
                   <ArrowRight size={14} strokeWidth={1.5} />
                 </button>
@@ -106,12 +112,12 @@ export default function LandingPage() {
             { icon: Leaf, label: 'Herbal Remedies' },
             { icon: Apple, label: 'Nutrition' },
             { icon: MessageCircle, label: 'Chat Assistant' },
-          ].map(({ icon: Icon, label }) => (
+          ].map(({ icon: Icon, label }, i) => (
             <div
               key={label}
-              className="card-soft flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-1"
+              className={`card-soft flex flex-col items-center gap-3 text-center hover-lift animate-fade-up stagger-${i + 1} cursor-default`}
             >
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-sage-100 text-sage-700">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-sage-100 text-sage-700 transition-transform duration-500 group-hover:rotate-6">
                 <Icon size={22} strokeWidth={1.5} />
               </div>
               <p className="font-serif text-base text-ink-700">{label}</p>
