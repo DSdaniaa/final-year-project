@@ -56,10 +56,14 @@ IOU_THRESHOLD: Final[float] = 0.45
 # Cap detections returned per class to avoid overwhelming the UI
 MAX_PER_CLASS: Final[int] = 8
 
-# Resolve the weights file. Backend runs from `backend/` so we go up one level.
-_WEIGHTS_PATH = (
+# Resolve the weights file.
+# Local dev: backend runs from `backend/` so we go up one level to find
+# ml-model/weights/best.pt.
+# Production (HuggingFace Space, etc.): set YOLO_WEIGHTS_PATH env var.
+_DEFAULT_WEIGHTS = (
     Path(__file__).resolve().parents[3] / "ml-model" / "weights" / "best.pt"
 )
+_WEIGHTS_PATH = Path(os.environ.get("YOLO_WEIGHTS_PATH", _DEFAULT_WEIGHTS))
 
 MODEL_VERSION: Final[str] = "yolov8s-bbox-v1"
 

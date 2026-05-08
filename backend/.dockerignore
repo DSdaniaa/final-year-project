@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Virtual envs
+.venv/
+venv/
+
+# Env files (we set env vars in HF Space settings instead)
+.env
+.env.local
+.env.*.local
+
+# Local-only
+*.log
+uploads/
+
+# IDEs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local README (HF Space uses its own README)
+README.md
+run-dev.bat
