@@ -50,15 +50,12 @@ async def scan_skin(
     Flow:
       1. Read uploaded image bytes.
       2. Upload to Supabase Storage.
-      3. Run YOLO inference  (PLACEHOLDER — returns mock detections).
+      3. Run real YOLOv8 inference (5 classes: Acne, Dark Circles,
+         Redness, Hyperpigmentation, Wrinkles).
       4. Generate PERSONALIZED suggestions via OpenAI using the
          detections + user's survey profile.
       5. Persist scan_results row.
       6. Return everything.
-
-    ⚠️  YOLOv8 model is NOT yet trained — `model_pending=true` in the
-        response so the UI shows the "model integration pending" badge.
-        BUT the suggestions ARE personalized and real.
     """
     image_bytes = await image.read()
     if len(image_bytes) > 5 * 1024 * 1024:
@@ -76,7 +73,7 @@ async def scan_skin(
     except Exception as e:
         print(f"[scanner] storage upload failed: {e}")
 
-    # 2. (Mock) detection
+    # 2. YOLOv8 inference (real model)
     prediction = predict_skin_conditions(image_bytes)
     detections = prediction["detections"]
 
@@ -107,7 +104,7 @@ async def scan_skin(
             "detections": detections,
             "suggestions": suggestions,
             "model_version": prediction["model_version"],
-            "model_pending": True,
+            "model_pending": prediction.get("model_pending", False),
             "personalized": personalized,
         },
         "meta": {"version": "v1"},

@@ -269,22 +269,40 @@ function severityColor(severity) {
 function ResultCard({ previewUrl, result, onReset }) {
   const detections = result.detections || [];
   const suggestions = result.suggestions || [];
+  const isPending = result.model_pending === true;
+  const noDetections = detections.length === 0;
 
   return (
     <div className="space-y-5">
-      {/* Pending model banner */}
-      <div className="flex items-start gap-3 rounded-2xl border border-blush-300 bg-blush-100 px-4 py-3">
-        <AlertCircle
-          size={18}
-          strokeWidth={1.5}
-          className="mt-0.5 flex-shrink-0 text-ink-700"
-        />
-        <div className="text-sm text-ink-700">
-          <strong>Model integration pending.</strong> The custom YOLOv8 skin
-          model isn't trained yet — these results are <em>illustrative only</em>{' '}
-          to show how the UI will work.
+      {/* Pending banner — only when backend reports the model is mocked */}
+      {isPending && (
+        <div className="flex items-start gap-3 rounded-2xl border border-blush-300 bg-blush-100 px-4 py-3">
+          <AlertCircle
+            size={18}
+            strokeWidth={1.5}
+            className="mt-0.5 flex-shrink-0 text-ink-700"
+          />
+          <div className="text-sm text-ink-700">
+            <strong>Model integration pending.</strong> These results are
+            illustrative only.
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Friendly note when nothing was detected with high confidence */}
+      {!isPending && noDetections && (
+        <div className="flex items-start gap-3 rounded-2xl border border-sage-300 bg-sage-50 px-4 py-3">
+          <Sparkles
+            size={18}
+            strokeWidth={1.5}
+            className="mt-0.5 flex-shrink-0 text-sage-700"
+          />
+          <div className="text-sm text-ink-700">
+            <strong>Looks clear.</strong> No specific concerns were detected with
+            high confidence.
+          </div>
+        </div>
+      )}
 
       {/* Image + detections list */}
       <div className="grid gap-4 md:grid-cols-[260px_1fr]">

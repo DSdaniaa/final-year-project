@@ -25,6 +25,11 @@ ml-model/dataset/
 ml-model/weights/
 ml-model/runs/
 ml-model/__pycache__/
+# Raw + cleaned datasets (large; lives in Google Drive instead)
+Final_Dataset/
+Final_Dataset_clean/
+**/datasets/
+**/*.pt
 
 # ─── Env files (NEVER commit) ─────────────────────
 .env
