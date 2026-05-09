@@ -2,14 +2,22 @@ import { createClient } from './supabase';
 
 /**
  * Resolve the API base URL.
- * - In the browser: use the current hostname so the same code works on both
- *   desktop (localhost) and a phone visiting via the laptop's LAN IP.
- * - On the server (SSR): fall back to env or localhost.
+ * Priority:
+ *   1. NEXT_PUBLIC_API_URL env var if set (production deployments)
+ *   2. SSR (no window): localhost fallback
+ *   3. Browser without env var: same hostname:8000 (local dev with phone-on-LAN)
  */
 function getApiBase() {
-  if (typeof window === 'undefined') {
-    return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+  // Production / explicit override always wins
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
   }
+  // SSR fallback
+  if (typeof window === 'undefined') {
+    return 'http://localhost:8000/api/v1';
+  }
+  // Browser local-dev fallback: use the page's host with port 8000.
+  // Lets the same code work for desktop (localhost) AND phone over LAN.
   const { protocol, hostname } = window.location;
   return `${protocol}//${hostname}:8000/api/v1`;
 }
