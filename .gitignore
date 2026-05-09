@@ -44,3 +44,6 @@ Thumbs.db
 .idea/
 *.swp
 *.log
+
+# ─── Claude Code agent config (never commit, may contain tokens) ──
+.claude/
