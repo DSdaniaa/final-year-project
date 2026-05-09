@@ -47,3 +47,7 @@ Thumbs.db
 
 # ─── Claude Code agent config (never commit, may contain tokens) ──
 .claude/
+*.docx
+
+# ─── Datasets (large, keep in Drive) ──────────────
+poster_pack-*/
